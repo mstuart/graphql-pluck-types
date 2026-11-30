@@ -45,10 +45,10 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
+    "@biomejs/biome": "2.6.9",
     "ava": "^8",
     "tsd": "^0.33",
-    "ultracite": "8.1.0"
+    "ultracite": "8.3.1"
   },
   "engines": {
     "node": ">=22"
