@@ -28,3 +28,19 @@ for (const expression of [
     );
   });
 }
+
+test("nullable custom scalar expressions preserve their whole type", (t) => {
+  const result = pluckTypes(
+    "type Query { callback: Callback required: Callback! items: [Callback]! value: Value }",
+    {
+      scalars: {
+        Callback: "() => string",
+        Value: "string extends string ? string : number",
+      },
+    }
+  );
+  t.is(
+    result,
+    "export interface Query {\n\tcallback: (() => string) | null;\n\trequired: () => string;\n\titems: Array<(() => string) | null>;\n\tvalue: (string extends string ? string : number) | null;\n}\n"
+  );
+});

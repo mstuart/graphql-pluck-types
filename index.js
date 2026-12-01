@@ -63,7 +63,13 @@ function resolveType(typeString, scalars) {
   }
 
   const resolved = resolveBaseType(baseType, scalars);
-  return isNonNull ? resolved : `${resolved} | null`;
+  if (isNonNull) {
+    return resolved;
+  }
+  const nullableType = SIMPLE_TYPE_PATTERN.test(resolved)
+    ? resolved
+    : `(${resolved})`;
+  return `${nullableType} | null`;
 }
 
 function resolveBaseType(typeName, scalars) {
