@@ -126,6 +126,7 @@ TypeScript source code with exported interfaces and enums.
 - Does not handle `union` or `scalar` declarations
 - Does not resolve `extend type`
 - Field arguments are stripped (only field name and return type are extracted)
+- Input types describe fields as required TypeScript properties, using `| null` for nullable GraphQL types. Input defaults are not represented, so these interfaces do not model omission of nullable or defaulted input fields.
 - Designed for the 90% use case — use `graphql-codegen` for advanced needs
 
 ## Related
