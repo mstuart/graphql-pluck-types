@@ -44,3 +44,13 @@ test("nullable custom scalar expressions preserve their whole type", (t) => {
     "export interface Query {\n\tcallback: (() => string) | null;\n\trequired: () => string;\n\titems: Array<(() => string) | null>;\n\tvalue: (string extends string ? string : number) | null;\n}\n"
   );
 });
+
+test("input interfaces describe field types without omission or defaults", (t) => {
+  const result = pluckTypes(
+    'input Preferences { label: String enabled: Boolean! = true mode: String = "auto" }'
+  );
+  t.is(
+    result,
+    "export interface Preferences {\n\tlabel: string | null;\n\tenabled: boolean;\n\tmode: string | null;\n}\n"
+  );
+});
