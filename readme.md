@@ -1,19 +1,55 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="graphql-pluck-types — Extract TypeScript interface definitions from a GraphQL schema SDL string" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="graphql-pluck-types — Extract TypeScript interface definitions from a GraphQL schema SDL string"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Extract TypeScript interface definitions from a GraphQL schema SDL string</strong></p>
+<p align="center">
+  <strong
+    >Extract TypeScript interface definitions from a GraphQL schema SDL
+    string</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/graphql-pluck-types/actions/workflows/main.yml"><img src="https://github.com/mstuart/graphql-pluck-types/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/graphql-pluck-types"><img src="https://img.shields.io/npm/v/graphql-pluck-types?label=npm" alt="npm"></a>
-  <a href="https://deepwiki.com/mstuart/graphql-pluck-types"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/graphql-pluck-types"><img src="https://socket.dev/api/badge/npm/package/graphql-pluck-types" alt="Socket"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A522-339933.svg" alt="Node 22+">
+  <a
+    href="https://github.com/mstuart/graphql-pluck-types/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/graphql-pluck-types/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/graphql-pluck-types"
+    ><img
+      src="https://img.shields.io/npm/v/graphql-pluck-types?label=npm"
+      alt="npm"
+    ></a
+  >
+  <a href="https://deepwiki.com/mstuart/graphql-pluck-types"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/graphql-pluck-types"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/graphql-pluck-types"
+      alt="Socket"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A522-339933.svg"
+    alt="Node 22+"
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,7 +59,7 @@ npm install graphql-pluck-types
 ## Usage
 
 ```js
-import pluckTypes from 'graphql-pluck-types';
+import pluckTypes from "graphql-pluck-types";
 
 const sdl = `
 	type User {
@@ -59,27 +95,27 @@ Output:
 
 ```ts
 export interface User {
-	id: string;
-	name: string;
-	email: string | null;
-	posts: Post[];
+  id: string;
+  name: string;
+  email: string | null;
+  posts: Post[];
 }
 
 export interface Post {
-	id: string;
-	title: string;
-	body: string | null;
+  id: string;
+  title: string;
+  body: string | null;
 }
 
 export interface CreateUserInput {
-	name: string;
-	email: string;
-	role: Role;
+  name: string;
+  email: string;
+  role: Role;
 }
 
 export enum Role {
-	ADMIN = 'ADMIN',
-	USER = 'USER',
+  ADMIN = "ADMIN",
+  USER = "USER",
 }
 ```
 
@@ -87,10 +123,10 @@ export enum Role {
 
 ```js
 const ts = pluckTypes(sdl, {
-	scalars: {
-		DateTime: 'Date',
-		JSON: 'unknown',
-	},
+  scalars: {
+    DateTime: "Date",
+    JSON: "unknown",
+  },
 });
 ```
 
