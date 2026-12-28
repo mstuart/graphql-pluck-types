@@ -54,3 +54,15 @@ test("input interfaces describe field types without omission or defaults", (t) =
     "export interface Preferences {\n\tlabel: string | null;\n\tenabled: boolean;\n\tmode: string | null;\n}\n"
   );
 });
+
+test("accepts whitespace between a type directive marker and its name", (t) => {
+  const output = pluckTypes(`
+    type Query @
+      marker {
+      value: String!
+    }
+  `);
+
+  t.true(output.includes("export interface Query"));
+  t.true(output.includes("value: string;"));
+});

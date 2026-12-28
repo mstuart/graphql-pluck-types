@@ -318,7 +318,7 @@ function skipParenthesizedSource(source, start) {
 }
 
 function skipDirective(source, start) {
-  const name = readName(source, start + 1);
+  const name = readName(source, skipIgnoredCharacters(source, start + 1));
   if (!name) {
     return;
   }
